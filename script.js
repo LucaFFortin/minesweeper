@@ -136,12 +136,12 @@ difficuliesContainer.addEventListener("click", e => {
 
         }
 
-        if (difficulty === "custom") {
-            rows = 1
-            cols = 1
-            minesCount = 0
-            resetGame() 
-        }
+        // if (difficulty === "custom") {
+        //     rows = 1
+        //     cols = 1
+        //     minesCount = 0
+        //     resetGame() 
+        // }
     }
 })
 
