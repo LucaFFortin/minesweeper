@@ -1,0 +1,392 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Space Grotesk", sans-serif;
+}
+
+:root {
+    --primary: #195de6;
+    --background-light: #f6f6f8;
+    --background-dark: #111621;
+    --surface-dark: #1e2433;
+    --cell-hidden: #292e38;
+    --cell-revealed: #1e232e;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a3ab;
+    --text-rose: oklch(64.5% 0.246 16.439);
+}
+
+body {
+    width: 100dvw;
+    background-color: var(--background-dark);
+}
+
+body > header {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #111318;
+    color: var(--text-primary) ;
+    padding: 1em;
+    border-bottom: 1px solid var(--surface-dark);
+}
+
+main {
+    display: grid;
+    place-content: center;
+    margin: 0 auto;
+}
+
+.difficulties {
+    display: flex;
+    justify-content: space-between;
+    background-color: var(--surface-dark);
+    padding: 0.5em;
+    border-radius: 1em;
+    margin-top: 1.5rem;
+    margin-inline: auto;
+    max-width: 480px;
+
+    button {
+        border: none;
+        font-weight: bold;
+        background-color: inherit;
+        color: var(--text-secondary);
+        border-radius: 0.5em;
+        width: 9em;
+        font-size: 0.9rem;
+
+        &.difficulty-selected {
+            background-color: var(--primary);
+            color: var(--text-primary);
+        }
+    }
+}
+
+.game-info {
+    background-color: var(--surface-dark);
+    border-radius: 0.8em;
+    margin-block: 1.5em;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    padding: 1em;
+
+    > section {
+        color: var(--text-secondary);
+
+        span {
+            font-size: 0.8em;
+        
+        }
+
+        > div {
+            display: flex;
+            align-items: center;
+            gap: 0.4em;
+        }
+
+        > div p {
+            font-size: 1.5em;
+        }
+    }
+
+    section.timer-containter {
+        text-align: right;
+        display: flex;
+        align-items: end;
+        flex-direction: column;
+
+        p {
+            color: var(--text-primary);
+            font-weight: bold;
+        }
+    }
+
+    section.mines-left-containter {
+        p, svg {
+            color: var(--text-rose);
+        }
+
+        p {
+            font-weight: bold;
+        }
+    }
+
+    > button.reset {
+        background-color: var(--primary);
+        border: none;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: auto;
+        box-shadow: 0 1px 1px rgba(255, 255, 255, 0.2);
+    }
+}
+
+.board {
+    background-color: #111318;
+    padding: 0.5em;
+    border: 3px solid var(--cell-hidden);
+    border-radius: 0.8em;
+}
+
+.board div {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-size, 10), auto);
+}
+
+button {
+    width: var(--cell-size, 2.4em);
+    height: var(--cell-size, 2.4em);
+    aspect-ratio: 1 / 1;
+    border-radius: 0.2em;
+    border: none;
+    margin: var(--margin-size, 0.2em);
+    font-size: var(--font-size, 1.2em);
+    background-color: var(--cell-hidden);
+    box-shadow: 0 2px 0 var(--cell-revealed);
+    transition: box-shadow 0.1s, transform 0.1s;
+
+    &:focus,
+    &:hover {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+    }
+
+    &:active {
+        box-shadow: none;
+        transform: scale(0.98)
+    }
+
+    &.revealed {
+        background-color: var(--cell-revealed);
+        box-shadow: none;
+    }
+
+    &.flagged {
+        border: 2px solid var(--primary);
+        background-color: #1b366b;
+        color: var(--primary);
+        display: grid;
+        place-content: center;
+    }
+
+    &.bomb {
+        border: 2px solid var(--text-rose);
+        background-color: #6b201b;
+        color: var(--text-rose);
+        display: grid;
+        place-content: center;
+    }
+}
+
+.mines-1 {
+    color: var(--primary);
+}
+
+.mines-2 {
+    color: oklch(63.7% 0.237 25.331);
+}
+
+.mines-3 {
+    color: oklch(72.3% 0.219 149.579);
+}
+
+.mines-4 {
+    color: oklch(60.6% 0.25 292.717);
+}
+
+.mines-5 {
+    color: oklch(39.6% 0.141 25.723);
+}
+
+.mines-6 {
+    color: oklch(54.772% 0.17807 36.923);
+}
+
+.mines-7 {
+    color: oklch(44.3% 0.11 240.79);
+}
+
+.mines-8 {
+    color: oklch(54.602% 0.2014 348.277);
+}
+
+#game-dialog {
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--cell-hidden); 
+    border-radius: 1em;
+    width: 100%;
+    max-width: 480px;
+
+    background-color: var(--surface-dark);
+    color: var(--text-primary);
+
+    border: 1px solid var(--cell-hidden);
+    border-radius: 1rem;
+
+    overflow: visible;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+}
+
+#game-dialog header.dialog-header {
+    height: 12rem;
+    width: 100%;
+    position: relative;
+}
+    
+#game-dialog .header-image {
+    width: 100%;
+    height: 100%;
+    background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAWuyZTMUgaN0c1zO70PJl_tf37JGSK7sUs29Uh5tOMEohCBqioL-2kHlHkG2wkiGncx8RPRWkq7GTbxFbR5wHCsn0HaiH2IhUrvL63jcUKxYtnU-NQdCoKro3PKUhL8fv6GiQQfNAwzCSgtbgNLIWMUZykEgAwAaSbsuexqZ9CGdJwpP73X4EJnZcZoFL-vej3yHi06NV2aFFQRh9qDnAKKCLVgwesww4qPAJxx7fq95RokHtCTIbR77VQZOb16BRRXp9C0vMwdA");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+
+    
+    .fade-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            to top,
+            var(--surface-dark) 0%,
+            transparent 100%
+        );
+        opacity: 0.9;
+    }
+}
+
+.floating-icon {
+    position: absolute;
+    bottom: -2rem; 
+    left: 50%;     
+    transform: translateX(-50%); 
+    
+    width: 4rem; 
+    height: 4rem; 
+    
+    background-color: var(--primary);
+    border-radius: 50%; 
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 4px solid var(--surface-dark);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+}
+
+.floating-icon svg {
+    font-size: 2.25rem;
+    font-weight: bold;
+    color: white;
+}
+
+.dialog-info {
+    padding-top: 2rem; /* pt-12 (Espacio para el ícono) */
+    padding-inline: 1.5rem; /* px-6 */
+    padding-bottom: 1rem; /* pb-8 */
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    h2 {
+        font-size: 1.875rem;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 0.5rem;
+    }
+
+    svg {
+        background-color: var(--primary);
+        width: 3em;
+        height: 3em;
+        border-radius: 50%;
+        padding: 0.5em;
+    }
+
+    p {
+        text-align: center;
+        color: var(--text-secondary);
+        font-size: 1rem;
+        margin-bottom: 2rem;
+        max-width: 20rem;
+        line-height: 1.6;
+    }
+}
+
+
+
+.game-info-dialog {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    background-color: inset;
+    gap: 1em;
+
+    section {
+        width: calc(50%);
+        border: 1px solid var(--cell-hidden);
+        padding-top: 1em;
+        border-radius: 0.5em;
+        background-color: var(--background-dark);
+        display: flex;
+        flex-direction: column
+    }
+
+    span {
+        color: var(--primary);
+        font-size: 1em;
+        font-weight: bold;
+        margin-bottom: 0.5em;
+        text-align: center;
+    }
+
+    p {
+        color: var(--text-primary);
+        font-weight: bold;
+        font-size: 1.5rem;
+    }
+}
+
+#game-dialog footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1rem;
+
+    > button {
+        width: calc(100% - 3em);
+        font-size: 1.1rem;
+
+    }
+
+    > .reset {
+        background-color: var(--primary);
+        color: var(--text-primary);
+        border-radius: 0.5em;
+    }
+
+    > .menu {
+        border: 2px solid var(--cell-hidden);
+        border-radius: 0.5em;
+        background-color: inherit;
+        color: var(--text-secondary);
+    }
+}
+
+#game-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+
+    transition: background 0.3s;
+}

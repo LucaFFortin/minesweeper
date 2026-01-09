@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script type="module" src="script.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <title>Buscaminas</title>
+</head>
+
+<body onmousedown="return false;">
+    <header>
+        <h1>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="icon icon-tabler icons-tabler-outline icon-tabler-bomb">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                <path
+                    d="M15.349 5.349l3.301 3.301a1.2 1.2 0 0 1 0 1.698l-.972 .972a7.5 7.5 0 1 1 -5 -5l.972 -.972a1.2 1.2 0 0 1 1.698 0l.001 .001" />
+                <path d="M17 7l1.293 -1.293a2.414 2.414 0 0 0 .707 -1.707a1 1 0 0 1 1 -1h1" />
+                <path d="M7 13a3 3 0 0 1 3 -3" />
+            </svg>
+            Buscaminas
+        </h1>
+    </header>
+    <main>
+        <section class="difficulties">
+            <button data-difficulty="easy" class="difficulty-selected">Fácil</button>
+            <button data-difficulty="medium">Medio</button>
+            <button data-difficulty="hard">Difícil</button>
+            <button data-difficulty="custom">Personalizado</button>
+        </section>
+        <section class="game-info">
+            <section class="mines-left-containter">
+                <span>MINES LEFT</span>
+                <div>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="currentColor" class="icon icon-tabler icons-tabler-filled icon-tabler-flag">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path
+                            d="M4 5a1 1 0 0 1 .3 -.714a6 6 0 0 1 8.213 -.176l.351 .328a4 4 0 0 0 5.272 0l.249 -.227c.61 -.483 1.527 -.097 1.61 .676l.005 .113v9a1 1 0 0 1 -.3 .714a6 6 0 0 1 -8.213 .176l-.351 -.328a4 4 0 0 0 -5.136 -.114v6.552a1 1 0 0 1 -1.993 .117l-.007 -.117v-16z" />
+                    </svg>
+                    <p class="mines-left">10</p>
+                </div>
+            </section>
+            <button class="reset reset-game">
+                <svg fill="#ffffff" width="24px" height="24px" viewBox="0 0 1920 1920"
+                    xmlns="http://www.w3.org/2000/svg" transform="rotate(90)matrix(1, 0, 0, 1, 0, 0)">
+                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round" stroke="#CCCCCC"
+                        stroke-width="26.880000000000003"></g>
+                    <g id="SVGRepo_iconCarrier">
+                        <path
+                            d="M960 0v213.333c411.627 0 746.667 334.934 746.667 746.667S1371.627 1706.667 960 1706.667 213.333 1371.733 213.333 960c0-197.013 78.4-382.507 213.334-520.747v254.08H640V106.667H53.333V320h191.04C88.64 494.08 0 720.96 0 960c0 529.28 430.613 960 960 960s960-430.72 960-960S1489.387 0 960 0"
+                            fill-rule="evenodd"></path>
+                    </g>
+                </svg>
+            </button>
+            <section class="timer-containter">
+                <span>TIME</span>
+                <div>
+                    <p class="timer">00:00</p>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="icon icon-tabler icons-tabler-outline icon-tabler-stopwatch">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M5 13a7 7 0 1 0 14 0a7 7 0 0 0 -14 0" />
+                        <path d="M14.5 10.5l-2.5 2.5" />
+                        <path d="M17 8l1 -1" />
+                        <path d="M14 3h-4" />
+                    </svg>
+                </div>
+            </section>
+        </section>
+        <div class="board"></div>
+
+        <dialog id="game-dialog">
+            <header class="dialog-header">
+                <section class="header-image">
+                    <div class="fade-overlay"></div>
+                </section>
+
+                <section class="floating-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="currentColor" class="icon icon-tabler icons-tabler-filled icon-tabler-flag">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path
+                            d="M4 5a1 1 0 0 1 .3 -.714a6 6 0 0 1 8.213 -.176l.351 .328a4 4 0 0 0 5.272 0l.249 -.227c.61 -.483 1.527 -.097 1.61 .676l.005 .113v9a1 1 0 0 1 -.3 .714a6 6 0 0 1 -8.213 .176l-.351 -.328a4 4 0 0 0 -5.136 -.114v6.552a1 1 0 0 1 -1.993 .117l-.007 -.117v-16z" />
+                    </svg>
+                </section>
+            </header>
+            <section class="dialog-info">
+                <h2>MISION CUMPLIDA</h2>
+                <p>¡Buena partida! limpiaste el campo sin recibir ningun rasguño.</p>
+                <div class="game-info-dialog">
+                    <section>
+                        <span>Tiempo Total</span>
+                        <p class="total-time"></p>
+                    </section>
+                    <section>
+                        <span>Dificultad</span>
+                        <p class="difficulty-level"></p>
+                    </section>
+                </div>
+            </section>
+            <footer class="dialog-footer">
+                <button class="reset reset-dialog">Jugar de nuevo</button>
+                <button class="menu">Menu Principal</button>
+            </footer>
+        </dialog>
+    </main>
+    <footer>
+        <!--  -->
+    </footer>
+</body>
+
+</html>
